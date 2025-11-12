@@ -1,0 +1,5 @@
+{
+  "name": "Image King",
+  "description": "An AI-powered image generation website using the Gemini API to create stunning visuals from text prompts. Users can select different aspect ratios, view a history of their creations, and download their favorite images.",
+  "requestFramePermissions": []
+}
