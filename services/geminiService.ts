@@ -1,22 +1,27 @@
 
 import { GoogleGenAI } from "@google/genai";
-import type { AspectRatio } from '../types';
+import type { ResolutionOption } from '../types';
 
-export const generateImage = async (prompt: string, aspectRatio: AspectRatio): Promise<string[]> => {
+export const generateImage = async (prompt: string, resolution: ResolutionOption): Promise<string[]> => {
   if (!process.env.API_KEY) {
     throw new Error("API key is not configured. Please set the API_KEY environment variable.");
   }
 
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   
+  // Map resolution to aspect ratio for Imagen
+  const getAspectRatio = (res: ResolutionOption): string => {
+    return '1:1'; // Default square format
+  };
+  
   try {
     const response = await ai.models.generateImages({
         model: 'imagen-4.0-generate-001',
         prompt: prompt,
         config: {
-          numberOfImages: 4,
+          numberOfImages: 1,
           outputMimeType: 'image/jpeg',
-          aspectRatio: aspectRatio,
+          aspectRatio: getAspectRatio(resolution),
         },
     });
 

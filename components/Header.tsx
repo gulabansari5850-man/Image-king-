@@ -1,30 +1,43 @@
 import React from 'react';
 
-const CrownIcon: React.FC<{ className?: string }> = ({ className }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    className={className}
-    style={{ filter: "drop-shadow(0 0 5px currentColor)" }}
-  >
-    <path d="M12 2L8.25 8.5L2 9.25L7 14L5.5 21L12 17.5L18.5 21L17 14L22 9.25L15.75 8.5L12 2Z" />
-  </svg>
-);
+interface HeaderProps {
+  onOpenSettings: () => void;
+}
 
-
-export const Header: React.FC = () => {
+export const Header: React.FC<HeaderProps> = ({ onOpenSettings }) => {
   return (
-    <header className="bg-black/10 backdrop-blur-lg sticky top-0 z-10 py-4">
-      <div className="container mx-auto flex items-center justify-center">
-        <CrownIcon className="w-8 h-8 text-yellow-300 mr-3" />
-        <h1 
-          className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-fuchsia-500 text-glow"
-          style={{ fontFamily: "'Orbitron', sans-serif" }}
+    <header className="flex items-center justify-between px-4 py-3 relative z-20">
+      {/* Wordmark */}
+      <h1 
+        className="text-2xl md:text-3xl font-semibold tracking-tight"
+        style={{ 
+          fontFamily: "'Clash Display', sans-serif",
+          color: '#f5f5f0'
+        }}
+      >
+        Darkroom
+      </h1>
+      
+      {/* Settings monogram chip */}
+      <button
+        onClick={onOpenSettings}
+        className="w-8 h-8 flex items-center justify-center rounded-md border border-white/10 hover:border-white/20 hover:bg-white/5 transition-colors"
+        aria-label="Settings"
+      >
+        <svg 
+          xmlns="http://www.w3.org/2000/svg" 
+          width="16" 
+          height="16" 
+          viewBox="0 0 24 24" 
+          fill="none" 
+          stroke="currentColor" 
+          strokeWidth="1.5"
+          className="text-gray-400"
         >
-          Image King
-        </h1>
-      </div>
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </button>
     </header>
   );
 };
